@@ -1,0 +1,11 @@
+{
+  "videos": [
+    {
+      "id": "meeting-room-joinery",
+      "title": "Meeting Room & Joinery",
+      "subtitle": "Feature lighting · Bespoke shelving",
+      "src": "videos/meeting-room-joinery.mp4",
+      "poster": "videos/meeting-room-joinery.jpg"
+    }
+  ]
+}
