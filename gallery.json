@@ -31,6 +31,17 @@
       ]
     },
     {
+      "id": "material-showroom",
+      "title": "Material Showroom",
+      "category": "Commercial",
+      "subtitle": "Sample display walls · Bespoke joinery & lighting",
+      "images": [
+        "showroom-1.jpeg",
+        "showroom-2.jpeg",
+        "showroom-3.jpeg"
+      ]
+    },
+    {
       "id": "villa-exteriors",
       "title": "Residential Villas",
       "category": "Residential",
