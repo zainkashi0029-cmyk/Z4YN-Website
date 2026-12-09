@@ -1,6 +1,15 @@
 {
   "projects": [
     {
+      "id": "p13",
+      "title": "Executive Meeting Room",
+      "category": "Commercial",
+      "subtitle": "Marble table · Bespoke joinery & feature lighting",
+      "images": [
+        "meeting-room-1.jpeg"
+      ]
+    },
+    {
       "id": "p10",
       "title": "Fitness Studio",
       "category": "Commercial",
