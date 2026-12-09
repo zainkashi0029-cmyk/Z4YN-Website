@@ -566,4 +566,39 @@ document.addEventListener('error', event => {
 @keyframes projectFade10{0%,9.999000%{opacity:1;z-index:1}10.000000%,96.799000%{opacity:0;z-index:0}96.800000%{opacity:0;z-index:2;animation-timing-function:ease-in-out}100%{opacity:1;z-index:2}}
 @keyframes projectFade11{0%,9.089909%{opacity:1;z-index:1}9.090909%,97.089909%{opacity:0;z-index:0}97.090909%{opacity:0;z-index:2;animation-timing-function:ease-in-out}100%{opacity:1;z-index:2}}
 @keyframes projectFade12{0%,8.332333%{opacity:1;z-index:1}8.333333%,97.332333%{opacity:0;z-index:0}97.333333%{opacity:0;z-index:2;animation-timing-function:ease-in-out}100%{opacity:1;z-index:2}}
-</style></body></html>
+</style><style id="z4yn-viewer-css">
+#projects .project>img,#projects .project .fitness-slideshow{cursor:zoom-in}
+.z4v{position:fixed;inset:0;z-index:9999;background:rgba(10,9,8,.96);display:none;align-items:center;justify-content:center;flex-direction:column;opacity:0;transition:opacity .25s;touch-action:pan-y}
+.z4v.show{display:flex}.z4v.in{opacity:1}
+.z4v img{max-width:94vw;max-height:80vh;object-fit:contain;box-shadow:0 10px 40px #000a;user-select:none;-webkit-user-drag:none}
+.z4v .z4v-cap{color:#f3ece0;font:400 17px Georgia,serif;margin-top:16px;text-align:center;padding:0 60px}
+.z4v .z4v-cap small{display:block;color:#c9a66b;font:11px Arial,sans-serif;letter-spacing:2px;margin-top:6px}
+.z4v button{position:absolute;background:rgba(0,0,0,.35);border:1px solid #c9a66b;color:#fff;cursor:pointer;line-height:1;border-radius:50%;width:46px;height:46px;font-size:22px;display:flex;align-items:center;justify-content:center;padding:0}
+.z4v button:hover{background:#c9a66b;color:#111}
+.z4v .z4v-x{top:16px;right:16px}.z4v .z4v-p{left:16px;top:50%;transform:translateY(-50%)}.z4v .z4v-n{right:16px;top:50%;transform:translateY(-50%)}
+.z4v.single .z4v-p,.z4v.single .z4v-n,.z4v.single small{display:none}
+@media(max-width:600px){.z4v .z4v-p,.z4v .z4v-n{top:auto;bottom:18px;transform:none;width:42px;height:42px}.z4v img{max-height:72vh}}
+</style>
+<div class="z4v" id="z4yn-viewer" role="dialog" aria-modal="true" aria-label="Project photo viewer"><button class="z4v-x" aria-label="Close">&times;</button><button class="z4v-p" aria-label="Previous photo">&#8249;</button><img alt=""><div class="z4v-cap"><span></span><small></small></div><button class="z4v-n" aria-label="Next photo">&#8250;</button></div>
+<script>
+(function(){
+ const v=document.getElementById('z4yn-viewer'),im=v.querySelector('img'),t=v.querySelector('.z4v-cap span'),c=v.querySelector('.z4v-cap small');
+ let list=[],i=0,title='',sx=null;
+ function draw(){im.src=list[i];im.alt=title;t.textContent=title;c.textContent=(i+1)+' / '+list.length}
+ function open(card){
+  const imgs=Array.from(card.querySelectorAll('img'));if(!imgs.length)return;
+  list=imgs.map(x=>x.currentSrc||x.src);title=(card.querySelector('h3')||{}).textContent||'';
+  let best=0,op=-1;imgs.forEach((x,k)=>{const o=parseFloat(getComputedStyle(x).opacity);if(o>op){op=o;best=k}});i=best;
+  v.classList.toggle('single',list.length<2);draw();v.classList.add('show');requestAnimationFrame(()=>v.classList.add('in'));document.documentElement.style.overflow='hidden';
+ }
+ function close(){v.classList.remove('in');setTimeout(()=>v.classList.remove('show'),250);document.documentElement.style.overflow=''}
+ function go(d){if(list.length<2)return;i=(i+d+list.length)%list.length;draw()}
+ document.addEventListener('click',e=>{const a=e.target.closest('#projects .project');if(!a)return;if(e.target.closest('h3,p'))return;open(a)});
+ v.querySelector('.z4v-x').onclick=close;v.querySelector('.z4v-p').onclick=e=>{e.stopPropagation();go(-1)};v.querySelector('.z4v-n').onclick=e=>{e.stopPropagation();go(1)};
+ v.addEventListener('click',e=>{if(e.target===v)close()});
+ document.addEventListener('keydown',e=>{if(!v.classList.contains('show'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+ v.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+ v.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>45)go(dx<0?1:-1)},{passive:true});
+})();
+</script>
+</body></html>
