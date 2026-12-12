@@ -6,11 +6,9 @@
       "category": "Residential",
       "subtitle": "Bespoke cabinetry · Stone island & lighting",
       "images": [
-        "luxury-kitchen-1.jpeg",
-        "luxury-kitchen-2.jpeg",
-        "luxury-kitchen-3.jpeg",
-        "luxury-kitchen-4.jpeg"
-      ]
+        "videos/luxury-kitchen.jpg"
+      ],
+      "video": "videos/luxury-kitchen.mp4"
     },
     {
       "id": "p13",

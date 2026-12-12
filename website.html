@@ -352,6 +352,7 @@ document.addEventListener('error', event => {
 <footer><div class="footgrid"><div><a class="logo" href="#home">Z<span>4</span>YN</a><p>Interior Design & Fit-Out<br>Dubai, United Arab Emirates</p></div><div><h4>EXPLORE</h4><a href="#z4yn-four-services">Interior Design &amp; Fit-Out</a><a href="#z4yn-four-services">Joinery &amp; Services</a><a href="#projects">Projects</a></div><div><h4>CONNECT</h4><a href="#z4yn-four-services">Our Services</a></div></div><div class="copyright">© 2026 Z4YN. All rights reserved.</div></footer><script>document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.links').classList.remove('show')));</script><div id="photoOverlay" class="photo-overlay" role="dialog" aria-label="Photo preview" onclick="if(event.target===this)closePhoto()"><button onclick="closePhoto()" aria-label="Close">×</button><img alt=""><p></p></div><script>function filterPhotos(cat,btn){document.querySelectorAll('.gallery-controls button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.project[data-cat]').forEach(el=>el.style.display=(cat==='All'||el.dataset.cat===cat)?'':'none')}function showPhoto(src,alt){const box=document.querySelector('#photoOverlay');box.querySelector('img').src=src;box.querySelector('img').alt=alt;box.querySelector('p').textContent=alt;box.classList.add('show')}function closePhoto(){document.querySelector('#photoOverlay').classList.remove('show')}document.addEventListener('keydown',e=>{if(e.key==='Escape')closePhoto()})</script><style>
 .project img{pointer-events:none;cursor:default}.fitness-slideshow .fitness-slide{pointer-events:none;cursor:default}
 .fitness-slideshow{cursor:default}
+.project video.project-video{display:block;width:100%;height:255px;object-fit:cover;background:#0d0d0c;pointer-events:none}@media(max-width:700px){.project video.project-video{height:180px}}@media(max-width:520px){.project video.project-video{height:260px}}
 </style><script>
 (function(){
  const target=document.querySelector('#projects .projects');if(!target)return;
@@ -373,7 +374,8 @@ document.addEventListener('error', event => {
   list.forEach((p,i)=>{
    const card=document.createElement('article');card.className='project';card.dataset.project=p.id||'';card.dataset.cat=p.category==='Residential'?'Residential':'Commercial';
    const n=p.images.length,step=[5,6,7][i%3],duration=n*step,t=escapeHtml(p.title||'Project');
-   if(n===1)card.innerHTML='<img src="'+escapeHtml(p.images[0])+'" alt="'+t+'" loading="lazy">';
+   if(p.video)card.innerHTML='<video class="project-video" src="'+escapeHtml(p.video)+'" poster="'+escapeHtml(p.images[0])+'" muted autoplay loop playsinline disablepictureinpicture preload="metadata" aria-label="'+t+'"></video>';
+   else if(n===1)card.innerHTML='<img src="'+escapeHtml(p.images[0])+'" alt="'+t+'" loading="lazy">';
    else{
     ensureKeyframes(n);
     card.innerHTML='<div class="fitness-slideshow project-crossfade">'+p.images.map((src,j)=>'<img src="'+escapeHtml(src)+'" alt="'+t+'" loading="eager" class="fitness-slide'+(j===0?' active':'')+'" style="--fade-name:projectFade'+n+';--fade-duration:'+duration+'s;--fade-delay:'+(j===0?0:j*step-duration)+'s">').join('')+'</div>';
