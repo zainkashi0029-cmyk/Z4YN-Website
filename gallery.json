@@ -1,6 +1,19 @@
 {
   "projects": [
     {
+      "id": "office-reception",
+      "title": "Corporate Office Reception",
+      "category": "Commercial",
+      "subtitle": "Reception lounge · Feature wall & lighting",
+      "images": [
+        "office-reception-1.jpeg",
+        "office-reception-2.jpeg",
+        "office-reception-3.jpeg",
+        "office-reception-4.jpeg",
+        "office-reception-5.jpeg"
+      ]
+    },
+    {
       "id": "luxury-kitchen",
       "title": "Luxury Kitchen",
       "category": "Residential",
@@ -16,7 +29,8 @@
       "category": "Commercial",
       "subtitle": "Marble table · Bespoke joinery & feature lighting",
       "images": [
-        "meeting-room-1.jpeg"
+        "meeting-room-1.jpeg",
+        "meeting-room-2.jpeg"
       ]
     },
     {
