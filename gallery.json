@@ -21,7 +21,8 @@
       "images": [
         "videos/luxury-kitchen.jpg"
       ],
-      "video": "videos/luxury-kitchen.mp4"
+      "video": "videos/luxury-kitchen.mp4",
+      "speed": 0.75
     },
     {
       "id": "p13",
@@ -35,7 +36,7 @@
     },
     {
       "id": "boardroom",
-      "title": "Boardroom",
+      "title": "Meeting Room",
       "category": "Commercial",
       "subtitle": "Black marble table · Feature lighting & world map wall",
       "images": [
