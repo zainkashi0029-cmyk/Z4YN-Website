@@ -375,12 +375,12 @@ document.addEventListener('error', event => {
    const card=document.createElement('article');card.className='project';card.dataset.project=p.id||'';card.dataset.cat=p.category==='Residential'?'Residential':'Commercial';
    const n=p.images.length,step=[5,6,7][i%3],duration=n*step,t=escapeHtml(p.title||'Project');
    if(p.video)card.innerHTML='<video class="project-video" src="'+escapeHtml(p.video)+'" poster="'+escapeHtml(p.images[0])+'" muted autoplay loop playsinline disablepictureinpicture preload="metadata" aria-label="'+t+'"></video>';
-   if(p.video&&p.speed){const vv=card.querySelector('video'),r=Number(p.speed)||1;vv.defaultPlaybackRate=r;vv.playbackRate=r;vv.addEventListener('loadedmetadata',()=>{vv.playbackRate=r});vv.addEventListener('play',()=>{vv.playbackRate=r});}
    else if(n===1)card.innerHTML='<img src="'+escapeHtml(p.images[0])+'" alt="'+t+'" loading="lazy">';
    else{
     ensureKeyframes(n);
     card.innerHTML='<div class="fitness-slideshow project-crossfade">'+p.images.map((src,j)=>'<img src="'+escapeHtml(src)+'" alt="'+t+'" loading="eager" class="fitness-slide'+(j===0?' active':'')+'" style="--fade-name:projectFade'+n+';--fade-duration:'+duration+'s;--fade-delay:'+(j===0?0:j*step-duration)+'s">').join('')+'</div>';
    }
+   if(p.video&&p.speed){const vv=card.querySelector('video'),r=Number(p.speed)||1;vv.defaultPlaybackRate=r;vv.playbackRate=r;vv.addEventListener('loadedmetadata',()=>{vv.playbackRate=r});vv.addEventListener('play',()=>{vv.playbackRate=r});}
    const h=document.createElement('h3');h.textContent=p.title||'Project';card.appendChild(h);
    const sub=document.createElement('p');sub.textContent=p.subtitle||'';card.appendChild(sub);fragment.appendChild(card);
   });
