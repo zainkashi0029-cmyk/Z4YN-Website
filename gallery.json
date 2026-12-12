@@ -29,7 +29,16 @@
       "category": "Commercial",
       "subtitle": "Marble table · Bespoke joinery & feature lighting",
       "images": [
-        "meeting-room-1.jpeg",
+        "videos/meeting-room-joinery.jpg"
+      ],
+      "video": "videos/meeting-room-joinery.mp4"
+    },
+    {
+      "id": "boardroom",
+      "title": "Boardroom",
+      "category": "Commercial",
+      "subtitle": "Black marble table · Feature lighting & world map wall",
+      "images": [
         "meeting-room-2.jpeg"
       ]
     },
