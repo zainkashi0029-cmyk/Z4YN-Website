@@ -1,6 +1,18 @@
 {
   "projects": [
     {
+      "id": "luxury-kitchen",
+      "title": "Luxury Kitchen",
+      "category": "Residential",
+      "subtitle": "Bespoke cabinetry · Stone island & lighting",
+      "images": [
+        "luxury-kitchen-1.jpeg",
+        "luxury-kitchen-2.jpeg",
+        "luxury-kitchen-3.jpeg",
+        "luxury-kitchen-4.jpeg"
+      ]
+    },
+    {
       "id": "p13",
       "title": "Executive Meeting Room",
       "category": "Commercial",
